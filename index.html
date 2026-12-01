@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Golden Rose Spiral</title><style>*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;background:#10040c;font-family:system-ui,sans-serif;color:#ffe4ef}canvas{position:fixed;inset:0}.brand{position:fixed;left:18px;top:12px;font-weight:800;letter-spacing:3px;color:#fff;z-index:3}h1{position:fixed;top:44px;left:0;right:0;text-align:center;font-size:clamp(18px,3.2vw,30px);z-index:3;text-shadow:0 0 14px #ff9ecb}#ui{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);width:min(620px,94%);background:#000a;border:1px solid #ff9ecb;border-radius:14px;padding:12px;z-index:3}#ui input{width:100%;margin:4px 0;padding:8px;border-radius:8px;border:1px solid #ff9ecb;background:#0008;color:#fff}#out{font-family:monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;color:#ff9ecb;max-height:30vh;overflow:auto}#hint{font-size:12px;color:#caa}.credit{position:fixed;left:18px;bottom:6px;font-size:11px;color:#a98;z-index:3}</style></head><body><div class=brand>AMER KARIM</div><h1>Golden Rose Spiral</h1><canvas id=c></canvas><div id=ui><div id=hint>Choose how many seeds make the rose (50-1500).</div><input id=i1 placeholder="Seeds"><input id=i2 placeholder="" style="display:none"><div id=out></div></div><div class=credit>A flower of seeds placed by the golden angle, growing forever. Runs forever, state saved. Same algorithm as the Python/C++/Go/Java/JS code in the repo.</div>
+<script>
+function ang(i) {
+  return ((i * 13750)%36000);
+}
+function isq(n) {
+  let r = 0;
+  while ((((r + 1) * (r + 1)) <= n)) {
+    r = (r + 1);
+  }
+  return r;
+}
+function rad(i) {
+  return isq((i * 10000));
+}
+function sectors(n) {
+  let c = new Array(8).fill(0);
+  let s = 0;
+  for (let i = 1; i < (n + 1); i++) {
+    let k = Math.floor(ang(i)/4500);
+    c[k] = (c[k] + 1);
+    s = (((s + (rad(i) * 7)) + ang(i))%1000003);
+  }
+  let o = "";
+  for (let k = 0; k < 8; k++) {
+    o = ((o + String(c[k])) + " ");
+  }
+  return ((o + "checksum ") + String(s));
+}
+
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const K='ak_golden_rose_spiral',Q=new URLSearchParams(location.search);let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}S.visits=(S.visits||0)+1;S.n=S.n||0;
+setInterval(()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},2000);
+const i1=document.getElementById('i1'),i2=document.getElementById('i2'),out=document.getElementById('out');
+const SAMPLES=[["300"], ["800"], ["150"], ["1200"]];let user=false,T=0,paused=false;
+function setIn(a,b){i1.value=a;i2.value=b||''}
+if(S.a!==undefined){setIn(S.a,S.b);user=true}else setIn(...SAMPLES[0]);
+function calc(){const a=i1.value,b=i2.value;S.a=a;S.b=b;try{out.textContent=(function(a,b){const n=Math.max(50,Math.min(1500,parseInt(a)||300));return 'Seeds per 45-degree sector, then checksum:\n'+sectors(n);})(a,b)}catch(e){out.textContent='...'}}
+i1.oninput=i2.oninput=()=>{user=true;calc()};calc();
+setInterval(()=>{if(!user&&!paused){S.n++;const s=SAMPLES[S.n%SAMPLES.length];setIn(...s);calc();delete S.a}},6000);
+function frame(){g.fillStyle='rgba(16,4,12,.25)';g.fillRect(0,0,W,H);const n=Math.max(50,Math.min(1500,parseInt(i1.value)||300));const R=Math.min(W,H)*.34/(100*Math.sqrt(n)),cx=W/2,cy=H*.38;const lim=Math.min(n,(T*3)%(n+80));for(let i=1;i<=lim;i++){const a=ang(i)/100*Math.PI/180+T*.002,r=rad(i)*R;g.fillStyle='hsl('+(330+i%40)+',85%,'+(55+(i%7))+'%)';g.beginPath();g.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,2+i/n*3,0,7);g.fill()}}
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!paused)requestAnimationFrame(F)});
+function F(){if(paused)return;T++;try{frame()}catch(e){}requestAnimationFrame(F)}
+if(Q.get('warm'))for(let i=0;i<+Q.get('warm');i++){T++;try{frame()}catch(e){}}
+F();
+</script></body></html>
