@@ -1,5 +1,51 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Golden Rose Spiral</title><style>*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;background:#10040c;font-family:system-ui,sans-serif;color:#ffe4ef}canvas{position:fixed;inset:0}.brand{position:fixed;left:18px;top:12px;font-weight:800;letter-spacing:3px;color:#fff;z-index:3}h1{position:fixed;top:44px;left:0;right:0;text-align:center;font-size:clamp(18px,3.2vw,30px);z-index:3;text-shadow:0 0 14px #ff9ecb}#ui{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);width:min(620px,94%);background:#000a;border:1px solid #ff9ecb;border-radius:14px;padding:12px;z-index:3}#ui input{width:100%;margin:4px 0;padding:8px;border-radius:8px;border:1px solid #ff9ecb;background:#0008;color:#fff}#out{font-family:monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;color:#ff9ecb;max-height:30vh;overflow:auto}#hint{font-size:12px;color:#caa}.credit{position:fixed;left:18px;bottom:6px;font-size:11px;color:#a98;z-index:3}</style></head><body><div class=brand>AMER KARIM</div><h1>Golden Rose Spiral</h1><canvas id=c></canvas><div id=ui><div id=hint>Choose how many seeds make the rose (50-1500).</div><input id=i1 placeholder="Seeds"><input id=i2 placeholder="" style="display:none"><div id=out></div></div><div class=credit>A flower of seeds placed by the golden angle, growing forever. Runs forever, state saved. Same algorithm as the Python/C++/Go/Java/JS code in the repo.</div>
-<script>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Golden Rose Spiral</title><style>*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;background:#10040c;font-family:system-ui,sans-serif;color:#ffe4ef}canvas{position:fixed;inset:0}.brand{position:fixed;left:18px;top:12px;font-weight:800;letter-spacing:3px;color:#fff;z-index:3}h1{position:fixed;top:44px;left:0;right:0;text-align:center;font-size:clamp(18px,3.2vw,30px);z-index:3;text-shadow:0 0 14px #ff9ecb}#ui{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);width:min(620px,94%);background:#000a;border:1px solid #ff9ecb;border-radius:14px;padding:12px;z-index:3}#ui input{width:100%;margin:4px 0;padding:8px;border-radius:8px;border:1px solid #ff9ecb;background:#0008;color:#fff}#out{font-family:monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;color:#ff9ecb;max-height:30vh;overflow:auto}#hint{font-size:12px;color:#caa}.credit{position:fixed;left:18px;bottom:6px;font-size:11px;color:#a98;z-index:3}</style><style id=up>html{scroll-behavior:smooth}body{height:auto!important;overflow:auto!important;font-family:Tahoma,system-ui,sans-serif}
+body>h1{display:none}h1{position:static!important;margin:0}canvas{position:fixed;inset:0;z-index:0;opacity:.55}
+nav.top{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:#000c;backdrop-filter:blur(6px);border-bottom:1px solid #ffc2d1}
+nav.top b{letter-spacing:3px;color:#fff}nav.top a{color:#ffc2d1;text-decoration:none;font-size:14px}nav.top button{margin-inline-start:auto;background:none;border:1px solid #ffc2d1;color:#ffc2d1;border-radius:8px;padding:3px 10px;cursor:pointer}
+.brand{display:none}main{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:20px 16px 60px;direction:rtl;line-height:1.95}
+section{background:#000a;border:1px solid #ffffff22;border-radius:16px;padding:22px;margin:22px 0}
+section h2{color:#ffc2d1;margin-bottom:10px;font-size:22px}section h3{margin:14px 0 6px;color:#fff;font-size:17px}
+.hero{text-align:center;padding:50px 10px}.hero h1{font-size:clamp(26px,6vw,46px);text-shadow:0 0 18px #ffc2d1}.hero p{max-width:640px;margin:12px auto}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.stats div{border:1px solid #ffc2d1;border-radius:12px;padding:8px 16px;text-align:center}.stats b{display:block;font-size:24px;color:#ffc2d1}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}td,th{border:1px solid #ffffff33;padding:6px 8px;text-align:center}th{color:#ffc2d1}
+details{border-top:1px solid #ffffff22;padding:8px 0}summary{cursor:pointer;color:#fff;font-weight:700}
+pre.code{direction:ltr;text-align:left;background:#000c;padding:12px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.5;max-height:340px}
+#lab #ui{position:static!important;transform:none!important;width:100%!important;background:#0008}#lab{direction:ltr}
+.credit{position:static!important;text-align:center;padding:20px;color:#fff!important;font-size:13px!important;direction:ltr}.credit:before{content:"AMER KARIM \00b7  ";font-weight:800;letter-spacing:3px}
+body.light{background:#fff7fa!important;color:#222!important}body.light section{background:#fffe;color:#222}body.light h3,body.light summary,body.light nav.top b{color:#111}body.light nav.top{background:#fffd}</style></head><body><nav class=top><b>AMER KARIM</b><a href="#story">الفكرة</a><a href="#how">المعادلة</a><a href="#why">ليه 137.5 بالذات؟</a><a href="#check">الـ checksum</a><a href="#faq">أسئلة شائعة</a><a href="#lab">Lab</a><a href="#code">Code</a><button onclick="document.body.classList.toggle('light');localStorage.ak_theme=document.body.className">&#9788;</button></nav><main><section class=hero><h1>وردة الذهب: نمط بذور عباد الشمس</h1><p>كل بذرة بتتحط بزاوية 137.5 درجة عن اللي قبلها. النتيجة وردة مظبوطة بدون ما حد يرسمها. الحساب كله بأعداد صحيحة.</p><div class=stats><div><b>137.5°</b>الزاوية الذهبية</div><div><b>φ</b>النسبة الذهبية</div><div><b>8</b>قطاعات للعدّ</div></div></section><div class=brand>AMER KARIM</div><h1>Golden Rose Spiral</h1><canvas id=c></canvas><div id=ui><div id=hint>Choose how many seeds make the rose (50-1500).</div><input id=i1 placeholder="Seeds"><input id=i2 placeholder="" style="display:none"><div id=out></div></div><div class=credit>A flower of seeds placed by the golden angle, growing forever. Runs forever, state saved. Same algorithm as the Python/C++/Go/Java/JS code in the repo.</div>
+<section id="story"><h2>الفكرة</h2><p>في عباد الشمس والصنوبر والقرنبيط، البذور بتترتب حلزونات. الترتيب ده طلع ناتج من قاعدة بسيطة: كل بذرة جديدة بتتلف زاوية ثابتة عن اللي قبلها. نموذج فوجل سنة 1979 وصف ده.</p></section><section id="how"><h2>المعادلة</h2><p>البذرة رقم i بتتحط عند زاوية θ = i × 137.5° ونصف قطر r = c·√i. الجذر التربيعي بنحسبه بخوارزمية جذر صحيح (integer sqrt) عشان تبقى كل اللغات متطابقة.</p><table><tr><th>i</th><th>الزاوية (mod 360)</th></tr><tr><td>1</td><td>137.5</td></tr><tr><td>2</td><td>275</td></tr><tr><td>3</td><td>52.5</td></tr><tr><td>4</td><td>190</td></tr></table></section><section id="why"><h2>ليه 137.5 بالذات؟</h2><p>الزاوية دي مشتقة من النسبة الذهبية: 360 ÷ φ² ≈ 137.5°. هي أبعد زاوية عن أي نسبة بسيطة، فمفيش بذور بتتراكم فوق بعض وبيتوزعوا بالتساوي. ولو غيرت الزاوية لأي كسر بسيط هتظهر أذرع واضحة.</p></section><section id="check"><h2>الـ checksum</h2><p>الكود بيعد البذور في 8 قطاعات وبيطلّع checksum. نفس الأرقام تطلع في الخمس لغات، وده دليل إن الحساب متطابق.</p></section><section id="faq"><h2>أسئلة شائعة</h2><details><summary>الأرقام 34 و55 و89؟</summary><p>أعداد فيبوناتشي، وعدد الحلزونات في معظم زهور عباد الشمس بيكون رقمين متتاليين منها.</p></details></section><section id=lab><h2>Lab</h2><div id=labhost></div></section><section id=code><h2>Code in 5 languages</h2><p>The same algorithm is in <code>code/</code> as Python, C++, Go, Java and JavaScript. A GitHub Action runs all five and checks that the output is identical.</p><pre class=code># Golden Rose Spiral. Author: Amer Karim
+def ang(i: int) -&gt; int:
+    return (i * 13750) % 36000
+
+def isq(n: int) -&gt; int:
+    r = 0
+    while (r + 1) * (r + 1) &lt;= n:
+        r = r + 1
+    return r
+
+def rad(i: int) -&gt; int:
+    return isq(i * 10000)
+
+def sectors(n: int) -&gt; str:
+    c = [0] * 8
+    s = 0
+    for i in range(1, n + 1):
+        k = ang(i) // 4500
+        c[k] = c[k] + 1
+        s = (s + rad(i) * 7 + ang(i)) % 1000003
+    o = &quot;&quot;
+    for k in range(8):
+        o = o + str(c[k]) + &quot; &quot;
+    return o + &quot;checksum &quot; + str(s)
+
+def main():
+    print(sectors(300))
+    print(sectors(800))
+
+main()
+</pre></section><section id=out2><h2>Verified output</h2><p>Output of <code>python3 code/algo.py</code>. The C++, Go, Java and JavaScript versions print exactly the same text, and the GitHub Action checks that on every push.</p><pre class=code>37 38 37 38 38 37 38 37 checksum 786270
+100 100 100 100 100 100 100 100 checksum 858316
+</pre></section></main><script>
 function ang(i) {
   return ((i * 13750)%36000);
 }
@@ -43,4 +89,4 @@ document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!pau
 function F(){if(paused)return;T++;try{frame()}catch(e){}requestAnimationFrame(F)}
 if(Q.get('warm'))for(let i=0;i<+Q.get('warm');i++){T++;try{frame()}catch(e){}}
 F();
-</script></body></html>
+var u=document.getElementById('ui');if(u)document.getElementById('labhost').appendChild(u);if((localStorage.ak_theme||'').indexOf('light')>=0)document.body.classList.add('light');</script></body></html>
